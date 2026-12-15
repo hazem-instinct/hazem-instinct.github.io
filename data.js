@@ -13,7 +13,7 @@ window.STORE = {
       icon: 'icons/deen-islami-192.png',
       url: 'https://hazem-instinct.github.io/deen-islami/',
       size: '٦٫٧ م.ب',
-      version: '٤٥',
+      version: '٥٣',
       updated: '١٥ ديسمبر ٢٠٢٦',
       keywords: 'صلاة قبلة قرآن مصحف تفسير أذكار أدعية تسبيح تحفيظ استماع أذان خاتمة أسئلة',
       screenshots: [
