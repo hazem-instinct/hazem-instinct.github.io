@@ -138,3 +138,7 @@ ol.steps li::before{
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:14px}
 .card h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 10px}
 .note{margin:14px 2px 0;font-size:13px;color:var(--ink3)}
+
+/* APK download button: same weight as the install button, quieter surface */
+.btn-apk { margin-top: 10px; background: #ffffff; color: #2f6b5e; border: 1.5px solid #2f6b5e; }
+.btn-apk:hover { background: #f2f7f5; }

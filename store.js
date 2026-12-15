@@ -130,6 +130,17 @@
         '<div class="meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
         '<a class="btn" href="' + esc(app.url) + '">تثبيت التطبيق</a>' +
         '<p class="btnnote">بيفتح في المتصفح، وبعد كده بيتثبت على شاشة موبايلك.</p>' +
+        (app.apk ?
+          '<a class="btn btn-apk" href="' + esc(app.apk.path) + '" download>نزّل نسخة APK</a>' +
+          '<p class="btnnote">ملف أندرويد (' + esc(app.apk.size) + '، النسخة ' + esc(app.apk.version) + ') بيتنزّل ويتثبت زي أي تطبيق. ده نفس التطبيق بالظبط، بس ملف بتثبته من المتصفح مش من جوجل بلاي، فمفيش تحديث تلقائي: كل نسخة جديدة بتنزّلها وتثبتها فوق القديمة.</p>' +
+          '<section class="blk"><h2>إزاي تثبت ملف الـ APK</h2>' +
+            '<ol class="steps">' +
+              '<li>نزّل الملف من الزرار اللي فوق.</li>' +
+              '<li>افتحه من إشعار التنزيل أو من مدير الملفات.</li>' +
+              '<li>أندرويد هيقولك إن التثبيت من المصدر ده مش مسموح: دوس «الإعدادات» واسمح للمتصفح أو لمدير الملفات إنه يثبت تطبيقات، وارجع دوس «تثبيت».</li>' +
+              '<li>لو ظهر تحذير من بلاي بروتكت، اختار «تثبيت على أي حال» — الملف موقّع باسم التطبيق، ومش جاي من جوجل بلاي.</li>' +
+            '</ol>' +
+          '</section>' : '') +
         (shots ? '<div class="shots">' + shots + '</div>' : '') +
         (about ? '<section class="blk"><h2>عن التطبيق</h2>' + about + '</section>' : '') +
         (features ? '<section class="blk"><h2>فيه إيه</h2><ul class="ticks">' + features + '</ul></section>' : '') +
