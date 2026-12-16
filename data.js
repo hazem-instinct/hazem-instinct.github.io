@@ -11,10 +11,10 @@ window.STORE = {
       tagline: 'مواعيد الصلاة والقبلة والمصحف كامل بالأذكار والأدعية والتحفيظ.',
       category: 'دين',
       icon: 'icons/deen-islami-192.png',
-      url: 'https://hazem-instinct.github.io/deen-islami/',
+      url: 'https://hazem-instinct.github.io/nasayem/',
       size: '٦٫٧ م.ب',
-      version: '٥٩',
-      apk: { path: 'apk/nasayem-59.apk', version: '٥٩', size: '٢٩ ك.ب', bytes: 29417 },
+      version: '٦٠',
+      apk: { path: 'apk/nasayem-60.apk', version: '٦٠', size: '٢٩ ك.ب', bytes: 29417 },
       updated: '١٦ ديسمبر ٢٠٢٦',
       keywords: 'صلاة قبلة قرآن مصحف تفسير أذكار أدعية تسبيح تحفيظ استماع أذان خاتمة أسئلة',
       screenshots: [
