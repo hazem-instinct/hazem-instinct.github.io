@@ -1,6 +1,20 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hazem.nasayem",
+      "sha256_cert_fingerprints": [
+        "5E:3A:38:30:E5:83:3B:22:85:1C:94:3A:6B:73:E3:1E:32:00:80:35:11:8E:2A:C7:95:50:93:20:54:D0:5D:AD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.hazem.deenislami",

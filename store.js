@@ -13,7 +13,11 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* links shared before the rename still open the app */
+  var ALIASES = { 'deen-islami': 'nasayem' };
+
   function byId(id) {
+    if (ALIASES[id]) id = ALIASES[id];
     for (var i = 0; i < apps.length; i++) if (apps[i].id === id) return apps[i];
     return null;
   }
