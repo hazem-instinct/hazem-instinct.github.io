@@ -13,8 +13,8 @@ window.STORE = {
       icon: 'icons/nasayem-192.png',
       url: 'https://hazem-instinct.github.io/nasayem/',
       size: '٦٫٧ م.ب',
-      version: '٦١',
-      apk: { path: 'apk/nasayem-61.apk', version: '٦١', size: '٢٩ ك.ب', bytes: 29417 },
+      version: '٦٢',
+      apk: { path: 'apk/nasayem-62.apk', version: '٦٢', size: '٢٩ ك.ب', bytes: 29497 },
       updated: '١٦ ديسمبر ٢٠٢٦',
       keywords: 'صلاة قبلة قرآن مصحف تفسير أذكار أدعية تسبيح تحفيظ استماع أذان خاتمة أسئلة',
       screenshots: [
