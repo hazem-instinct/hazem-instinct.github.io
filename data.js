@@ -7,7 +7,7 @@ window.STORE = {
   apps: [
     {
       id: 'deen-islami',
-      name: 'دينك اسلامي',
+      name: 'نسائم',
       tagline: 'مواعيد الصلاة والقبلة والمصحف كامل بالأذكار والأدعية والتحفيظ.',
       category: 'دين',
       icon: 'icons/deen-islami-192.png',
