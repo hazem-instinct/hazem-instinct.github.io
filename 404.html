@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نسائم</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/nasayem-192.png">
+    <style>
+        html, body { margin: 0; height: 100%; }
+        body {
+            display: flex; align-items: center; justify-content: center;
+            background: #f4f7f5; color: #22302c; text-align: center; padding: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        }
+        .box { max-width: 420px; }
+        h1 { font-size: 22px; margin: 0 0 10px; }
+        p { font-size: 15px; line-height: 1.8; color: #4a5a55; margin: 0 0 18px; }
+        a {
+            display: inline-block; background: #2f6b5e; color: #fff; text-decoration: none;
+            padding: 12px 22px; border-radius: 999px; font-weight: 600;
+        }
+    </style>
+    <script>
+        /* The app moved from /deen-islami/ to /nasayem/ when it was renamed.
+           Links shared before that still carry the old path, so send them on. */
+        (function () {
+            var old = '/deen-islami';
+            var path = location.pathname;
+            if (path === old || path.indexOf(old + '/') === 0) {
+                var rest = path.slice(old.length) || '/';
+                location.replace('/nasayem' + rest + location.search + location.hash);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="box">
+        <h1>الصفحة مش موجودة</h1>
+        <p>يمكن الرابط قديم أو مكتوب غلط. المتجر فيه كل التطبيقات.</p>
+        <a href="/">المتجر</a>
+    </div>
+</body>
+</html>
