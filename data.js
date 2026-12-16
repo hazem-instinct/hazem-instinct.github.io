@@ -13,9 +13,9 @@ window.STORE = {
       icon: 'icons/deen-islami-192.png',
       url: 'https://hazem-instinct.github.io/deen-islami/',
       size: '٦٫٧ م.ب',
-      version: '٥٣',
-      apk: { path: 'apk/deen-islami-53.apk', version: '٥٣', size: '٢٩ ك.ب', bytes: 29417 },
-      updated: '١٥ ديسمبر ٢٠٢٦',
+      version: '٥٩',
+      apk: { path: 'apk/nasayem-59.apk', version: '٥٩', size: '٢٩ ك.ب', bytes: 29417 },
+      updated: '١٦ ديسمبر ٢٠٢٦',
       keywords: 'صلاة قبلة قرآن مصحف تفسير أذكار أدعية تسبيح تحفيظ استماع أذان خاتمة أسئلة',
       screenshots: [
         'screenshots/deen-home.jpg',
