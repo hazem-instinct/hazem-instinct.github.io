@@ -56,7 +56,9 @@
             '</span>' +
           '</span>' +
         '</a>' +
-        '<a class="install" href="' + esc(app.url) + '">تثبيت</a>' +
+        (app.apk
+          ? '<a class="install" href="' + esc(app.apk.path) + '" download>نزّل APK</a>'
+          : '<a class="install" href="' + esc(app.url) + '">افتح</a>') +
       '</article>';
     }
 
@@ -132,16 +134,17 @@
           '</div>' +
         '</header>' +
         '<div class="meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
-        '<a class="btn" href="' + esc(app.url) + '">تثبيت التطبيق</a>' +
-        '<p class="btnnote">بيفتح في المتصفح، وبعد كده بيتثبت على شاشة موبايلك.</p>' +
+        (app.apk
+          ? '<a class="btn btn-apk" href="' + esc(app.apk.path) + '" download>نزّل نسخة APK</a>' +
+          '<p class="btnnote">ملف أندرويد (' + esc(app.apk.size) + '، النسخة ' + esc(app.apk.version) + ') بيتنزّل على طول من غير أي خطوة تانية، وتفتحه وتثبته زي أي تطبيق. مش من جوجل بلاي، فمفيش تحديث تلقائي: كل نسخة جديدة بتنزّلها وتثبتها فوق القديمة.</p>'
+          : '<a class="btn" href="' + esc(app.url) + '">افتح التطبيق</a>') +
+        '<p class="more"><a href="' + esc(app.url) + '">أو افتحه في المتصفح من غير تنزيل</a></p>' +
         (app.apk ?
-          '<a class="btn btn-apk" href="' + esc(app.apk.path) + '" download>نزّل نسخة APK</a>' +
-          '<p class="btnnote">ملف أندرويد (' + esc(app.apk.size) + '، النسخة ' + esc(app.apk.version) + ') بيتنزّل ويتثبت زي أي تطبيق. ده نفس التطبيق بالظبط، بس ملف بتثبته من المتصفح مش من جوجل بلاي، فمفيش تحديث تلقائي: كل نسخة جديدة بتنزّلها وتثبتها فوق القديمة.</p>' +
           '<section class="blk"><h2>إزاي تثبت ملف الـ APK</h2>' +
             '<ol class="steps">' +
               '<li>نزّل الملف من الزرار اللي فوق.</li>' +
               '<li>افتحه من إشعار التنزيل أو من مدير الملفات.</li>' +
-              '<li>أندرويد هيقولك إن التثبيت من المصدر ده مش مسموح: دوس «الإعدادات» واسمح للمتصفح أو لمدير الملفات إنه يثبت تطبيقات، وارجع دوس «تثبيت».</li>' +
+              '<li>أندرويد هيقولك إن التثبيت من المصدر ده مش مسموح: دوس «الإعدادات» واسمح للمتصفح أو لمدير الملفات إنه يثبت تطبيقات، وارجع افتح الملف تاني.</li>' +
               '<li>لو ظهر تحذير من بلاي بروتكت، اختار «تثبيت على أي حال» — الملف موقّع باسم التطبيق، ومش جاي من جوجل بلاي.</li>' +
             '</ol>' +
           '</section>' : '') +
@@ -149,14 +152,7 @@
         (about ? '<section class="blk"><h2>عن التطبيق</h2>' + about + '</section>' : '') +
         (features ? '<section class="blk"><h2>فيه إيه</h2><ul class="ticks">' + features + '</ul></section>' : '') +
         (needs ? '<section class="blk"><h2>محتاج إيه</h2><ul class="plain">' + needs + '</ul></section>' : '') +
-        '<section class="blk"><h2>إزاي تحطه على شاشة موبايلك</h2>' +
-          '<ol class="steps">' +
-            '<li>افتح لينك التطبيق في Chrome على أندرويد أو Safari على الآيفون.</li>' +
-            '<li>دوس على قائمة المتصفح (النقط التلاتة، أو زرار المشاركة).</li>' +
-            '<li>اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».</li>' +
-          '</ol>' +
-          '<p class="more"><a href="install.html">الخطوات بالتفصيل</a></p>' +
-        '</section>';
+        '';
     }
   }
 })();

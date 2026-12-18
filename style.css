@@ -1,12 +1,16 @@
 :root{
-  --accent:#2f6b5e;
-  --accent-soft:#edf4f1;
-  --paper:#fbf9f6;
-  --line:#e7e3df;
-  --ink:#251f21;
-  --ink2:#585254;
-  --ink3:#8a8486;
+  --accent:#2f9c63;
+  --accent-soft:#123a2c;
+  --paper:#0b1622;
+  --line:rgba(255,255,255,.1);
+  --ink:#e9eef2;
+  --ink2:#b9c6cf;
+  --ink3:#a9bcc9;
+  --card:#14293f;
+  --card-2:#1b3550;
+  --cream:#f3ead1;
   --radius:18px;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);-webkit-text-size-adjust:100%}
@@ -142,3 +146,31 @@ ol.steps li::before{
 /* APK download button: same weight as the install button, quieter surface */
 .btn-apk { margin-top: 10px; background: #ffffff; color: #2f6b5e; border: 1.5px solid #2f6b5e; }
 .btn-apk:hover { background: #f2f7f5; }
+
+/* ---------- هدوء نسائم: كحلي غامق وأخضر غامق ---------- */
+html,body{background:var(--paper)}
+h1,h1.page{color:var(--cream)}
+.tag,.row-line,.row-meta,.meta,.btnnote,.note,.foot,.count{color:var(--ink2)}
+a{color:#8fd6a8}
+.row,.card,.blk,.search input,.chip,.apphead{background:var(--card);border-color:var(--line)}
+.row-name,.row-txt .row-name{color:var(--cream)}
+.install,.btn,.chip.is-on,.chip[aria-selected="true"]{
+  background:#1c7a4a;color:#f4f8f4;border-color:#2f9c63;
+}
+.install{border-radius:12px}
+.btn.is-quiet,.btn-apk{background:transparent;color:var(--cream);border:1px solid #2f6b5e}
+.btn-apk{background:#1c7a4a;color:#f4f8f4;border-color:#2f9c63}
+.search input{color:var(--ink)}
+.search input::placeholder{color:var(--ink3)}
+.finder{background:var(--paper)}
+.foot a{color:#8fd6a8}
+.steps li,.plain li,.ticks li{color:var(--ink2)}
+.shots img{border:1px solid var(--line);border-radius:14px}
+.mark{background:#1c7a4a;color:#eaf6ee}
+.about,.blk,.card,.row,.apphead{background:var(--card)}
+.about h2,.blk h2,.row-name{color:var(--cream)}
+.about p,.blk p,.about a{color:var(--ink2)}
+.about a{color:#8fd6a8;text-decoration:underline}
+.meta span{color:var(--ink2)}
+.empty{color:var(--ink2)}
+.steps .n,.steps li::marker{color:#8fd6a8}
