@@ -12,7 +12,7 @@ window.STORE = {
       category: 'دين',
       icon: 'icons/nasayem-192.png',
       url: 'https://hazem-instinct.github.io/nasayem/',
-      size: '٦٫٧ م.ب',
+      size: '٢٩ ك.ب',
       version: '١٥٣',
       apk: { path: 'apk/nasayem-153.apk', version: '١٥٣', size: '٢٩ ك.ب', bytes: 29497 },
       updated: '١٨ ديسمبر ٢٠٢٦',
