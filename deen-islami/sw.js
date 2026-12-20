@@ -1,4 +1,4 @@
-const VERSION = 'v217';
+const VERSION = 'v218';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 const KEEP = ['deen-audio-'];
@@ -101,6 +101,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
     if (request.headers.has('range')) return;
+
+    /* الكتب والحديث والتفسير: التطبيق بيحفظ نسخته بنفسه (deen-hadith-v1 و deen-tafsir-ibnkathir-v1)،
+       فحفظها هنا كمان بيخلي الملفات على التليفون مرتين. بنسيبها تعدي للشبكة على طول. */
+    if (/\/assets\/(books|hadith|tafsir)\//.test(url.pathname)) return;
 
     const fresh = request.mode === 'navigate' || FRESH.some((name) => url.pathname.endsWith(name));
 
