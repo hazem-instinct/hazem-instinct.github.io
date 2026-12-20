@@ -1,5 +1,5 @@
-const VERSION = 'v224';
-const CACHE = `nasayem-${VERSION}`;
+const VERSION = 'v225';
+const CACHE = `nasayem-old-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 const KEEP = ['deen-audio-'];
 // tajweed.json is 1.7 MB and only the mushaf needs it: it is cached when he opens the reader,
