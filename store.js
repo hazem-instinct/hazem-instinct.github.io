@@ -23,6 +23,50 @@
   }
   function priceOf(app) { return app.price ? app.price : 'مجاني'; }
 
+  function donateHtml() {
+    if (!donate) return '';
+    return '<button type="button" class="donate" aria-label="' + esc(donate.label) + ' — ' + esc(donate.number) + '">' +
+      '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 20.3S4.6 15.9 4.6 10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 2.8c0 5.5-7.4 9.9-7.4 9.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
+      '<span class="donate-label">' + esc(donate.label) + '</span>' +
+      '<span class="donate-number" dir="ltr">' + esc(donate.number) + '</span>' +
+      '<span class="donate-copied" aria-live="polite"></span>' +
+    '</button>';
+  }
+
+  /* ---------- شريط التبرع ---------- */
+  var donate = data.donate;
+  if (donate) {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.donate') : null;
+      if (!btn) return;
+      e.preventDefault();
+      var done = function (ok) {
+        if (!ok) return;
+        btn.classList.add('is-copied');
+        var tag = btn.querySelector('.donate-copied');
+        if (tag) tag.textContent = donate.copied;
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (tag) tag.textContent = '';
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(donate.number).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var box = document.createElement('textarea');
+        box.value = donate.number;
+        box.setAttribute('readonly', '');
+        box.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(box);
+        box.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        box.remove();
+        done(ok);
+      }
+    });
+  }
+
   /* ---------- الصفحة الرئيسية ---------- */
   var list = document.getElementById('list');
   if (list) {
@@ -131,6 +175,7 @@
 
       host.innerHTML =
         '<a class="back" href="./"><span aria-hidden="true">›</span> كل التطبيقات</a>' +
+        donateHtml() +
         '<header class="apphead">' +
           '<img class="icon" src="' + esc(app.icon) + '" alt="أيقونة ' + esc(app.name) + '" width="84" height="84">' +
           '<div class="apphead-txt">' +

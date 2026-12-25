@@ -18,6 +18,16 @@ const abs = (p) => (p.startsWith('http') ? p : SITE + '/' + p.replace(/^\.?\//, 
 const OG_IMAGE = SITE + '/screenshots/deen-home.jpg';
 
 const css = 'style.css';
+const donate = win.STORE.donate || null;
+
+/* شريط التبرع: نفس الشكل في الرئيسية وصفحة التطبيق */
+const donateBar = (prefix) => donate ? `
+<button type="button" class="donate" aria-label="${esc(donate.label)} — ${esc(donate.number)}">
+  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 20.3S4.6 15.9 4.6 10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 2.8c0 5.5-7.4 9.9-7.4 9.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <span class="donate-label">${esc(donate.label)}</span>
+  <span class="donate-number" dir="ltr">${esc(donate.number)}</span>
+  <span class="donate-copied" aria-live="polite"></span>
+</button>` : '';
 
 /* ---------- الصفحة الرئيسية ---------- */
 const rowHtml = (a, prefix) =>
@@ -123,6 +133,8 @@ ${JSON.stringify(homeLd, null, 2)}
   </div>
 </header>
 
+${donateBar('')}
+
 <div class="finder">
   <div class="search">
     <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
@@ -227,9 +239,10 @@ ${JSON.stringify(ld, null, 2)}
 </script>
 </head>
 <body>
-<div class="wrap" id="app">
+<div class="wrap" id="apppage">
 
 <a class="back" href="../"><span aria-hidden="true">›</span> كل التطبيقات</a>
+${donateBar('../')}
 
 <header class="apphead">
   <img class="icon" src="../${esc(a.icon)}" alt="أيقونة ${esc(a.name)}" width="84" height="84">
@@ -264,6 +277,8 @@ ${features ? `<section class="blk"><h2>فيه إيه</h2><ul class="ticks">${fea
 ${needs ? `<section class="blk"><h2>محتاج إيه</h2><ul class="plain">${needs}</ul></section>` : ''}
 
 </div>
+<script src="../data.js"></script>
+<script src="../store.js"></script>
 </body>
 </html>
 `;

@@ -174,3 +174,29 @@ a{color:#8fd6a8}
 .meta span{color:var(--ink2)}
 .empty{color:var(--ink2)}
 .steps .n,.steps li::marker{color:#8fd6a8}
+
+/* شريط التبرع: سطر واحد هادي، نفس ألوان الصفحة */
+.donate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 14px 0 4px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.donate:active { opacity: 0.75; }
+.donate svg { flex: none; opacity: 0.7; }
+.donate-label { font-weight: 600; }
+.donate-number { direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; opacity: 0.85; letter-spacing: 0.4px; }
+.donate-copied { color: #7fd4a8; font-weight: 600; min-height: 1em; }
+.donate-copied:empty { display: none; }
