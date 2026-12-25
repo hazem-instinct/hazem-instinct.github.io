@@ -22,12 +22,23 @@ const donate = win.STORE.donate || null;
 
 /* شريط التبرع: نفس الشكل في الرئيسية وصفحة التطبيق */
 const donateBar = (prefix) => donate ? `
-<button type="button" class="donate" aria-label="${esc(donate.label)} — ${esc(donate.number)}">
+<button type="button" class="donate" aria-haspopup="dialog" aria-controls="donate-sheet">
   <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 20.3S4.6 15.9 4.6 10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 2.8c0 5.5-7.4 9.9-7.4 9.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
   <span class="donate-label">${esc(donate.label)}</span>
-  <span class="donate-number" dir="ltr">${esc(donate.number)}</span>
-  <span class="donate-copied" aria-live="polite"></span>
-</button>` : '';
+  <span class="donate-more" aria-hidden="true">›</span>
+</button>
+<div class="donate-back" id="donate-sheet">
+  <div class="donate-sheet" role="dialog" aria-modal="true" aria-label="${esc(donate.label)}">
+    <p class="donate-title">${esc(donate.label)}</p>
+    ${(donate.methods || []).map((m) => `<button type="button" class="donate-row" data-value="${esc(m.value)}">
+      <span class="donate-name">${esc(m.name)}</span>
+      <span class="donate-value" dir="ltr">${esc(m.value)}</span>
+      <span class="donate-hint" aria-live="polite">${esc(donate.hint)}</span>
+    </button>`).join('\n    ')}
+    <p class="donate-note">${esc(donate.note)}</p>
+    <button type="button" class="donate-close">إغلاق</button>
+  </div>
+</div>` : '';
 
 /* ---------- الصفحة الرئيسية ---------- */
 const rowHtml = (a, prefix) =>

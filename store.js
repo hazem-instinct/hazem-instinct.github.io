@@ -33,38 +33,55 @@
     '</button>';
   }
 
-  /* ---------- شريط التبرع ---------- */
+  /* ---------- شريط التبرع وشيت طرق التبرع ---------- */
   var donate = data.donate;
+  function donateHtml() {
+    if (!donate) return '';
+    return '<button type="button" class="donate" aria-haspopup="dialog">' +
+      '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 20.3S4.6 15.9 4.6 10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 2.8c0 5.5-7.4 9.9-7.4 9.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
+      '<span class="donate-label">' + esc(donate.label) + '</span>' +
+      '<span class="donate-more" aria-hidden="true">›</span>' +
+    '</button>';
+  }
+  function copyText(value, cb) {
+    var finish = function (ok) { cb(ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function () { finish(true); }, function () { finish(false); });
+      return;
+    }
+    var box = document.createElement('textarea');
+    box.value = value;
+    box.setAttribute('readonly', '');
+    box.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(box);
+    box.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    box.remove();
+    finish(ok);
+  }
   if (donate) {
+    var back = document.getElementById('donate-sheet');
+    var closeSheet = function () { if (back) back.classList.remove('is-open'); };
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.donate') : null;
-      if (!btn) return;
+      var target = e.target;
+      var open = target.closest ? target.closest('.donate') : null;
+      if (open) { e.preventDefault(); if (back) back.classList.add('is-open'); return; }
+      var close = target.closest ? target.closest('.donate-close') : null;
+      if (close) { e.preventDefault(); closeSheet(); return; }
+      if (back && target === back) { closeSheet(); return; }
+      var row = target.closest ? target.closest('.donate-row') : null;
+      if (!row) return;
       e.preventDefault();
-      var done = function (ok) {
+      copyText(row.getAttribute('data-value') || '', function (ok) {
         if (!ok) return;
-        btn.classList.add('is-copied');
-        var tag = btn.querySelector('.donate-copied');
-        if (tag) tag.textContent = donate.copied;
-        setTimeout(function () {
-          btn.classList.remove('is-copied');
-          if (tag) tag.textContent = '';
-        }, 2200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(donate.number).then(function () { done(true); }, function () { done(false); });
-      } else {
-        var box = document.createElement('textarea');
-        box.value = donate.number;
-        box.setAttribute('readonly', '');
-        box.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-        document.body.appendChild(box);
-        box.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-        box.remove();
-        done(ok);
-      }
+        var hint = row.querySelector('.donate-hint');
+        if (!hint) return;
+        hint.textContent = donate.copied;
+        setTimeout(function () { hint.textContent = donate.hint; }, 2400);
+      });
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   }
 
   /* ---------- الصفحة الرئيسية ---------- */
