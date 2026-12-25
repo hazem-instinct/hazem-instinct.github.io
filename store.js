@@ -45,7 +45,7 @@
 
     function rowHtml(app) {
       return '<article class="row">' +
-        '<a class="row-body" href="app.html?id=' + encodeURIComponent(app.id) + '">' +
+        '<a class="row-body" href="' + esc(app.page || ('app.html?id=' + encodeURIComponent(app.id))) + '">' +
           '<img class="row-icon" src="' + esc(app.icon) + '" alt="" width="56" height="56" loading="lazy">' +
           '<span class="row-txt">' +
             '<span class="row-name">' + esc(app.name) + '</span>' +
@@ -104,7 +104,12 @@
       host.innerHTML = '<a class="back" href="./"><span aria-hidden="true">›</span> كل التطبيقات</a>' +
         '<p class="empty">التطبيق ده مش موجود في المتجر. <a href="./">ارجع لكل التطبيقات</a>.</p>';
     } else {
-      document.title = app.name + ' — متجر تطبيقاتي';
+      document.title = app.name + ' للأندرويد — تحميل APK مجاني | متجر تطبيقاتي';
+      var canon = app.page ? 'https://hazem-instinct.github.io/' + app.page : location.href.split('?')[0] + '?id=' + encodeURIComponent(app.id);
+      var lc = document.querySelector('link[rel="canonical"]');
+      if (lc) lc.setAttribute('href', canon);
+      var og = document.querySelector('meta[property="og:url"]');
+      if (og) og.setAttribute('content', canon);
       var desc = document.querySelector('meta[name="description"]');
       if (desc) desc.setAttribute('content', app.tagline);
 
