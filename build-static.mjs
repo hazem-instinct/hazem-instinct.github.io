@@ -36,6 +36,7 @@ const donateBar = (prefix) => donate ? `
       <span class="donate-hint" aria-live="polite">${esc(donate.hint)}</span>
     </button>`).join('\n    ')}
     <p class="donate-note">${esc(donate.note)}</p>
+    ${donate.creator ? `<p class="donate-credits">${esc(donate.creatorLabel || 'صاحب التطبيقات')}: <b>${esc(donate.creator)}</b></p>` : ''}
     <button type="button" class="donate-close">إغلاق</button>
   </div>
 </div>` : '';
@@ -172,6 +173,8 @@ ${apps.map((a) => rowHtml(a, '')).join('\n')}
 </main>
 
 <footer class="foot">
+  <span>${donate && donate.creator ? esc((donate.creatorLabel || 'صاحب التطبيقات')) + ': ' + esc(donate.creator) : ''}</span>
+  <span aria-hidden="true">·</span>
   <a href="install.html">إزاي تثبت ملف الـAPK</a>
   <span aria-hidden="true">·</span>
   <span>كل التطبيقات مجانية</span>

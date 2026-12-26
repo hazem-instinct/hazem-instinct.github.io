@@ -33,7 +33,7 @@
     '</button>';
   }
 
-  /* ---------- شريط التبرع وشيت طرق التبرع ---------- */
+  /* ---------- شريط الدعم وشيت طرق الدعم ---------- */
   var donate = data.donate;
   function donateHtml() {
     if (!donate) return '';
