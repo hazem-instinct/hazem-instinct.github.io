@@ -27,7 +27,7 @@ window.STORE = {
       page: 'apps/nasayem.html',
       size: '١١١٫٧ م.ب',
       version: '٣٧',
-      apk: { path: 'https://github.com/hazem-instinct/hazem-instinct.github.io/releases/download/v2.8.2/nasayem-37.apk', version: '٣٧ (2.8.2)', size: '١١١٫٧ م.ب', bytes: 117132520 },
+      apk: { path: 'https://github.com/hazem-instinct/hazem-instinct.github.io/releases/download/v2.8.3/nasayem-38.apk', version: '٣٨ (2.8.3)', size: '١١١٫٧ م.ب', bytes: 117140779 },
       updated: '٢٦ ديسمبر ٢٠٢٦',
       keywords: 'صلاة قبلة قرآن مصحف تفسير أذكار أدعية تسبيح تحفيظ استماع أذان خاتمة أسئلة',
       screenshots: [
